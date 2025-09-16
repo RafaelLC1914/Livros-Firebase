@@ -122,16 +122,16 @@ fun ListaLivros(navController: NavController){
             Column(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
 
                 LazyColumn(modifier = Modifier.fillMaxSize()) {
-                    items(listaLivros) { livro ->
-                        val t = livro["livro"] as? String ?: "titulo"
-                        val a = livro["autor"] as? String ?: "Autor"
-                        val g = livro["genero"] as? String ?: "Genero"
+                    items(listaLivros) { titulo ->
+                        val t = titulo["titulo"] as? String ?: "titulo"
+                        val a = titulo["autor"] as? String ?: "Autor"
+                        val g = titulo["genero"] as? String ?: "Genero"
                         Row(modifier = Modifier.padding(start = 10.dp, top = 10.dp, end = 10.dp)){
                             Text("📌 $t", fontWeight = FontWeight.Bold)
 
                             IconButton(
                                 onClick = {
-                                    dataSource.deletarLivro(livro["livro"].toString())
+                                    dataSource.deletarLivro(titulo["livro"].toString())
                                     navController.navigate("ListaLivros")
                                 }
                             ) {
@@ -144,7 +144,7 @@ fun ListaLivros(navController: NavController){
                             IconButton(
                                 onClick = {
 
-                                    navController.navigate("DetalhesLivro")
+                                    navController.navigate("DetalhesLivro/$t/$g/$a")
                                 },
                                 modifier = Modifier.padding(0.dp)
                             ) {

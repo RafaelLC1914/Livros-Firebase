@@ -6,17 +6,17 @@ import com.google.firebase.firestore.FirebaseFirestore
 class DataSource {
     private  val db = FirebaseFirestore.getInstance()
 
-    fun salvarLivros(livro: String, autor: String, genero: String, onSuccess : ()-> Unit, onFailure : (Any)-> Unit){
+    fun salvarLivros(titulo: String, autor: String, genero: String, onSuccess : ()-> Unit, onFailure : (Any)-> Unit){
 
 
         val tarefaMap = hashMapOf(
-            "livro" to livro,
+            "titulo" to titulo,
             "autor" to autor,
             "genero" to genero
 
         )
         db.collection("Livros")
-            .document(livro)
+            .document(titulo)
             .set(tarefaMap)
             .addOnSuccessListener {
                 onSuccess()
@@ -37,7 +37,7 @@ class DataSource {
             }
 
     }
-    fun deletarLivro(livro: String){
-        db.collection("Livros").document(livro).delete()
+    fun deletarLivro(titulo: String){
+        db.collection("Livros").document(titulo).delete()
     }
 }

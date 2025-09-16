@@ -27,8 +27,13 @@ class MainActivity : ComponentActivity() {
                     composable(route = "ListaLivros") {
                         ListaLivros(navController)
                     }
-                    composable(route = "DetalhesLivro") {
-                        DetalheLivro(navController)
+                    composable(route = "DetalhesLivro/{titulo}/{genero}/{autor}")
+                    { backStackEntry ->
+
+                        val titulo =  backStackEntry.arguments?.getString("titulo") ?:""
+                        val genero =  backStackEntry.arguments?.getString("genero") ?:""
+                        val autor =  backStackEntry.arguments?.getString("autor") ?:""
+                        DetalheLivro(navController, titulo, autor, genero)
                     }
 
 
