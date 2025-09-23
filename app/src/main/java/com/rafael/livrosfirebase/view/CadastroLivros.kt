@@ -5,8 +5,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Menu
@@ -101,6 +103,7 @@ fun CadastroLivros(navController: NavController){
                         }
                     }
                 )
+
             },
             bottomBar = {
                 BottomAppBar {
@@ -164,6 +167,18 @@ fun CadastroLivros(navController: NavController){
                 }
                 Spacer(modifier = Modifier.size(20.dp))
                 Text(text = mensagem)
+
+                Spacer(modifier = Modifier.weight(1f))
+                Button(
+                    onClick = { navController.navigate("LoginUsuario") },
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = "Voltar",
+
+                        )
+                }
             }
         }
     }

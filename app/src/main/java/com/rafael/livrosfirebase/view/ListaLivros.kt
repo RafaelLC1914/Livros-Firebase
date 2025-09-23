@@ -10,6 +10,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Menu
@@ -40,6 +41,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.google.rpc.context.AttributeContext
+import com.rafael.livrosfirebase.datasource.Authentication
 import com.rafael.livrosfirebase.datasource.DataSource
 import kotlinx.coroutines.launch
 
@@ -51,7 +54,7 @@ fun ListaLivros(navController: NavController){
     var mensagem by remember { mutableStateOf("") }
 
     var scope = rememberCoroutineScope()
-
+    val Auth = Authentication()
     //Carregar lista ao abrir a tela
     LaunchedEffect(Unit) {
         dataSource.listarLivros(
@@ -66,6 +69,27 @@ fun ListaLivros(navController: NavController){
         drawerState = DrawerState,
         drawerContent = {
             ModalDrawerSheet {
+
+                NavigationDrawerItem(
+                    label = { Text("Usuário", fontWeight = FontWeight.Bold) },
+                    selected = false,
+                    onClick = { }
+                )
+                NavigationDrawerItem(
+                    label = { Text(Auth.user?.email.toString()) },
+                    selected = false,
+                    onClick = { }
+                )
+                NavigationDrawerItem(
+                    label = { Text( "Logout") },
+                    selected = false,
+                    icon = { Icon(Icons.Default.Close, contentDescription = "")} ,
+                    onClick = {
+                        Auth.logout()
+                        navController.navigate("LoginUsuario")
+                    }
+                )
+
                 Text(text = "Menu do app Livros", modifier = Modifier.padding(16.dp))
                 HorizontalDivider()
                 NavigationDrawerItem(
